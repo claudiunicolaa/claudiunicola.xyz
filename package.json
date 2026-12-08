@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "pdf": "astro build && node scripts/export-pdf.mjs"
   },
   "dependencies": {
     "astro": "^5.7.10",

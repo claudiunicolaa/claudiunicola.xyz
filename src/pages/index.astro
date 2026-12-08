@@ -169,6 +169,21 @@ function escapeHtml(str: string): string {
           visibility: visible;
         }
       }
+      @media print {
+        @page {
+          margin: 1.5cm 1.2cm;
+        }
+        .print-hidden,
+        h2 .fa {
+          display: none;
+        }
+        h2, h3, h4 {
+          break-after: avoid;
+        }
+        li {
+          break-inside: avoid;
+        }
+      }
     </style>
   </Fragment>
 
@@ -191,7 +206,7 @@ function escapeHtml(str: string): string {
       {basics.profiles.map((p) => (
         <p class="profile"><a href={p.url} target="_blank" class="profile">{p.network}</a></p>
       ))}
-      <p class="profile"><a href="/Claudiu_Nicola_Resume.pdf" download class="profile">Resume PDF</a></p>
+      <p class="profile print-hidden"><a href="/Claudiu_Nicola_Resume.pdf" download class="profile">Resume PDF</a></p>
     </div>
   </div>
 

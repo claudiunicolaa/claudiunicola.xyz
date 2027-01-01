@@ -4,3 +4,22 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Unlisted PDF: served at a clean URL, shared by direct link only.
+# Source file: public/curs-workshop-alfabetizare-ai.pdf
+[[redirects]]
+  from = "/curs-workshop-alfabetizare-ai"
+  to = "/curs-workshop-alfabetizare-ai.pdf"
+  status = 200
+
+# Keep it out of search engines. Don't add it to robots.txt: that would
+# advertise the path and stop crawlers from seeing the noindex header.
+[[headers]]
+  for = "/curs-workshop-alfabetizare-ai"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/curs-workshop-alfabetizare-ai.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
